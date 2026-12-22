@@ -46,7 +46,7 @@ docs/
 > Until then keep new links in the GitHub form so the pages stay consistent.
 
 ```markdown
-Good: [`roles/jellyfin/`](https://github.com/SilverDFlame/jellybuntu/tree/main/roles/jellyfin)
+Good: [`roles/seedbox_orchestrator/`](https://github.com/SilverDFlame/jellybuntu/tree/main/roles/seedbox_orchestrator)
 Good: [`clusters/jellybuntu/media/`](https://github.com/SilverDFlame/jellybuntu-helm/tree/main/clusters/jellybuntu/media)
 Bad:  `../playbooks/main.yml` (relative path - doesn't exist in wiki)
 ```
@@ -169,8 +169,12 @@ Andrew merges (default merge style squash).
 Never push, merge or open PRs there: the Forgejo push mirror force-pushes `main` (silently
 overwriting anything landed on GitHub) and deletes every non-`main` branch on GitHub.
 
+Work in a worktree (`EnterWorktree`, per the global git rules), never a branch switch in the
+shared checkout; it branches from `origin/main`.
+
 ```bash
-git checkout -b docs/your-improvement
+# In the worktree: rename its worktree-<name> branch to an allowed prefix
+git branch -m docs/your-improvement
 # Make changes
 git commit -m "docs: Description of changes"
 git push -u origin docs/your-improvement   # prints the Forgejo PR-create URL
