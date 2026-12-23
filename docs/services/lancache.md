@@ -19,7 +19,7 @@
 - Cache limits: 2 TB disk (`lancache_cache_disk_size`), 500 MB nginx memory (`lancache_cache_mem_size`)
 - DNS routing: AdGuard rewrites Steam CDN domains to `192.168.40.18` when lancache is enabled
   - `lancache_enabled: false` in `adguard-vars.yml` — toggle to activate DNS rewrites
-- VM resources: 2 vCPUs, 4 GB RAM, 32 GB disk (startup order 8)
+- VM resources: 2 vCPUs, 4 GB RAM, 32 GB disk (startup order 6)
 
 ## Common Operations
 

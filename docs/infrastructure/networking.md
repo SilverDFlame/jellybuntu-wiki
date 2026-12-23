@@ -49,7 +49,6 @@ Rate limiting: 20 queries/second per client IP. Lists update every 24 hours.
 
 All `*.elysium.industries` rewrites point to the k3s Traefik VIP **192.168.30.200**
 (Cilium LB-IPAM, advertised via L2 announcer).
-The VM Traefik rewrite list is currently empty — all services have migrated to k3s.
 
 | Domain | Target | Worker |
 |--------|--------|--------|
@@ -66,13 +65,16 @@ The VM Traefik rewrite list is currently empty — all services have migrated to
 | jellyfin.elysium.industries | 192.168.30.200 | k8s-gpu |
 | tdarr.elysium.industries | 192.168.30.200 | k8s-gpu |
 | ollama.elysium.industries | 192.168.30.200 | k8s-gpu |
+| docs.elysium.industries | 192.168.30.200 | none (Traefik forwards to nginx on the NAS) |
+| keep.elysium.industries | 192.168.30.200 | general pool (k8s-media or k8s-ops) |
+| panel.elysium.industries | 192.168.30.200 | general pool (k8s-media or k8s-ops) |
 
 Source:
 [`services/configs/adguard-vars.yml`](https://github.com/SilverDFlame/jellybuntu/blob/main/services/configs/adguard-vars.yml)
 
 ## Ingress
 
-### k3s Traefik (primary)
+### k3s Traefik
 
 Cilium LB-IPAM allocates IPs from the `jellybuntu-pool` (`192.168.30.200/29`).
 A `CiliumL2AnnouncementPolicy` advertises the VIPs via ARP, pinned to nodes labelled
@@ -88,11 +90,6 @@ Client -> 192.168.30.200:443 (Cilium LB-IPAM VIP, L2 announced by k8s-net)
 
 Cilium IP pool + L2 announcement policy:
 [`clusters/jellybuntu/net/`](https://github.com/SilverDFlame/jellybuntu-helm/tree/main/clusters/jellybuntu/net)
-
-### VM Traefik (legacy)
-
-The **reverse-proxy** VM (900, 192.168.10.20) runs Traefik v3 for any remaining VM-hosted services.
-Currently no active rewrites — all services have migrated to k3s. The VM remains available as a fallback.
 
 ## CNI — Cilium
 
@@ -145,14 +142,13 @@ Cloudflare DNS-01 challenge. The certificate covers all `*.elysium.industries` s
 - Challenge: Cloudflare DNS-01 (API token scoped to `Zone:DNS:Edit` on `elysium.industries`)
 - DNS resolvers for challenge verification: `1.1.1.1:53`, `8.8.8.8:53` (bypasses local AdGuard to avoid
   checking split-horizon rewrites)
-- Storage: `acme.json` on the Traefik container host
+- Storage: `acme.json` on Traefik's `nfs-client` PVC
 - Auto-renewal: ~30 days before expiry
 
-TLS policy enforces TLS 1.2 minimum with `sniStrict: true`. Cipher suites use ECDHE with AES-256-GCM,
-AES-128-GCM, and ChaCha20-Poly1305.
+TLS policy enforces a TLS 1.2 minimum. Everything else, cipher suites included, is Traefik's default.
 
 Source:
-[`roles/traefik_proxy/`](https://github.com/SilverDFlame/jellybuntu/tree/main/roles/traefik_proxy)
+[`clusters/jellybuntu/infrastructure/controllers/traefik.yaml`](https://github.com/SilverDFlame/jellybuntu-helm/blob/main/clusters/jellybuntu/infrastructure/controllers/traefik.yaml)
 
 ## Tailscale
 
@@ -162,8 +158,6 @@ Tailscale provides the remote-access overlay network. All VMs join the `discus-m
 - MagicDNS: enabled; `*.ts.net` queries are forwarded to `100.100.100.100` by AdGuard
 - NAS is configured as non-ephemeral (`tailscale_ephemeral: false`) so that AdGuard DNS remains
   reachable after a reboot or network outage — ephemeral nodes are auto-removed when offline
-- The VM Traefik (reverse-proxy) uses Tailscale TLS certificates (`*.discus-moth.ts.net`) for its
-  own dashboard and any remaining VM services
 
 ## MikroTik Router and Switch
 

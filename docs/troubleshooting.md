@@ -179,9 +179,6 @@ challenge failing.
 # Check Traefik logs
 kubectl logs -n traefik-system deployment/traefik | grep -i acme
 
-# Check certificate file on reverse-proxy VM (if VM-hosted Traefik)
-ssh reverse-proxy.discus-moth.ts.net sudo ls -la /opt/traefik/acme/
-
 # Restart Traefik to force certificate refresh
 kubectl rollout restart deployment/traefik -n traefik-system
 ```

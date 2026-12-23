@@ -27,7 +27,6 @@
 | Woodpecker CI | Tailscale only | woodpecker-ci VM (VMID 600, 192.168.10.17) |
 | Lancache | LAN only | lancache VM (VMID 700, 192.168.40.18) |
 | UniFi Controller | Tailscale only | unifi-controller VM (VMID 800, 192.168.10.19) |
-| Reverse Proxy | Internal | reverse-proxy VM (VMID 900, 192.168.10.20) |
 
 ## Repositories
 

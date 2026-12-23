@@ -80,21 +80,24 @@ Provisioned by Phase 1 (OpenTofu):
 
 | VM | IP | VLAN |
 |---|---|---|
+| nas | 192.168.30.15 | Media (30) |
+| openbao | 192.168.10.18 | Management (10) |
 | home-assistant | 192.168.20.10 | IoT (20) |
 | satisfactory-server | 192.168.40.11 | Gaming (40) |
-| jellyfin | 192.168.30.12 | Media (30) |
-| nas | 192.168.30.15 | Media (30) |
-| db | 192.168.30.16 | Media (30) |
+| minecraft-server | 192.168.40.19 | Gaming (40) |
 | monitoring | 192.168.10.16 | Management (10) |
-| automation | 192.168.10.17 | Management (10) |
+| woodpecker-ci | 192.168.10.17 | Management (10) |
+| forgejo | 192.168.10.20 | Management (10) |
 | lancache | 192.168.40.18 | Gaming (40) |
-| unifi-controller | 192.168.10.19 | Management (10) |
-| reverse-proxy | 192.168.10.20 | Management (10) |
 | k8s-control | 192.168.30.40 | Media (30) |
 | k8s-gpu | 192.168.30.41 | Media (30) |
 | k8s-media | 192.168.30.42 | Media (30) |
 | k8s-net | 192.168.30.43 | Media (30) |
 | k8s-ops | 192.168.30.44 | Media (30) |
+| db | 192.168.30.16 | Media (30) |
+| unifi-controller | 192.168.10.19 | Management (10) |
 
-Boot order on Proxmox startup: NAS (1) → Media stack (2-4) → Independent VMs (5-9) →
-k3s control plane (15) → k3s workers (16).
+The Ansible inventory and Tailscale name for `woodpecker-ci` is `automation`.
+
+Boot order on Proxmox startup: NAS and OpenBao (1) → db (2) → k3s control plane and Forgejo (3) →
+k3s workers (4) → other VMs (5-8). See [Virtual Machines](../infrastructure/vms.md).
