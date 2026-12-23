@@ -22,7 +22,6 @@ All databases are created by
 | `radarr_log` | `radarr` | Radarr (k3s) |
 | `lidarr_main` | `lidarr` | Lidarr (k3s) |
 | `lidarr_log` | `lidarr` | Lidarr (k3s) |
-| `synapse` | `synapse` | Matrix Synapse (k3s) |
 
 ## Key Config
 

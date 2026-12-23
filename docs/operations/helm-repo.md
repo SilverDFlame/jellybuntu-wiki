@@ -38,8 +38,8 @@ clusters/jellybuntu/
 ├── ops.yaml
 └── ops/
     ├── kustomization.yaml
-    ├── matrix/
-    └── teamspeak/
+    ├── keep.yaml             # Keep alert management
+    └── middleware.yaml
 ```
 
 ## Helm Sources

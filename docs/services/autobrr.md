@@ -18,7 +18,7 @@ Adds IRC racing to the media stack — announcements hit filters far faster than
 - Listens on `0.0.0.0:7474`; `AUTOBRR__CHECK_FOR_UPDATES: "false"` (Flux owns upgrades).
 - `AUTOBRR__SESSION_SECRET` from `media-secrets`.
 - Config PVC: 5 Gi `nfs-client` at `/config`.
-- Memory 64 Mi request / 256 Mi limit.
+- Memory 192 Mi request / 512 Mi limit.
 
 ## Common Operations
 

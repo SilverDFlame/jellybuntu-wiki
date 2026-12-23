@@ -20,7 +20,7 @@ archives; this Go orchestrator with a baked static `unrar` handles them.
   uid 3000 (needs `runAsUser: 0`), then triggers the routed *arr rescan.
 - Config from the `unrar-sweep-config` ConfigMap at `/config/config.yaml`; secrets from
   `media-secrets`.
-- Digest-pinned via Flux ImagePolicy. Memory 128 Mi request / 1 Gi limit.
+- Digest-pinned via Flux ImagePolicy. Memory 768 Mi request / 1 Gi limit.
 
 ## Common Operations
 

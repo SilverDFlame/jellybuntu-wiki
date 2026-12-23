@@ -37,26 +37,6 @@ Complete service inventory for the k3s cluster, organized by namespace.
 | tdarr | 8265 / 8266 | tdarr.elysium.industries | IP restricted |
 | ollama | 11434 | ollama.elysium.industries | IP restricted |
 
-## matrix Namespace (k8s-ops, `.44`)
-
-| Service | Port | URL | Access |
-|---|---|---|---|
-| synapse | 8008 | chat.elysium.industries | Public (federation) |
-| livekit | 7880 | livekit.elysium.industries | Public |
-| lk-jwt | 8080 | lk-jwt.elysium.industries | IP restricted |
-| coturn | 3478 | — | STUN/TURN; hostNetwork; no HTTP ingress |
-| synapse-admin | 8080 | synapse-admin.elysium.industries | IP restricted |
-
-## teamspeak Namespace (k8s-ops, `.44`)
-
-| Protocol | Port | Purpose |
-|---|---|---|
-| UDP | 9987 | Voice |
-| TCP | 30033 | File transfer |
-| TCP | 10011 | ServerQuery |
-
-No HTTP ingress — clients connect directly to the Cilium LB-IPAM VIP.
-
 ## In-Cluster DNS
 
 Services resolve within the cluster at:

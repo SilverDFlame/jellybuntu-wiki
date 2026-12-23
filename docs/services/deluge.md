@@ -25,7 +25,7 @@ point at Deluge as their torrent download client.
 - Allowed subnets for direct LAN access (bypass VPN): `10.42.0.0/16`, `10.43.0.0/16`,
   `192.168.30.0/24`, `100.64.0.0/10`.
 - Passwords (`SERVICES_ADMIN_PASSWORD`, `DELUGE_DAEMON_PASSWORD`) come from `media-secrets`.
-- Memory: 512 Mi request / 2 Gi limit.
+- Memory: 1 Gi request / 3 Gi limit.
 
 !!! note "Two Deluge instances exist"
     This in-cluster Deluge handles direct grabs. A **separate** Deluge runs on the Ultra.cc

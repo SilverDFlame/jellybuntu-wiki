@@ -20,10 +20,6 @@
 | Byparr | [byparr.elysium.industries](https://byparr.elysium.industries) | k3s `media` namespace |
 | Ollama | [ollama.elysium.industries](https://ollama.elysium.industries) | k3s `gpu` namespace |
 | Seedbox Orchestrator | Tailscale only | nas VM (usenet/torrent transport) |
-| Matrix (Element) | [chat.elysium.industries](https://chat.elysium.industries) | k3s `ops` namespace |
-| Synapse Admin | [synapse-admin.elysium.industries](https://synapse-admin.elysium.industries) | k3s `ops` namespace |
-| LiveKit | [livekit.elysium.industries](https://livekit.elysium.industries) | k3s `ops` namespace |
-| LiveKit JWT | [lk-jwt.elysium.industries](https://lk-jwt.elysium.industries) | k3s `ops` namespace |
 | Home Assistant | Tailscale only | home-assistant VM (VMID 100, 192.168.20.10) |
 | Satisfactory | Direct UDP | satisfactory-server VM (VMID 200, 192.168.40.11) |
 | NAS | Tailscale only | nas VM (VMID 300, 192.168.30.15) |

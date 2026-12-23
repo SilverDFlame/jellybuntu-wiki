@@ -16,7 +16,7 @@
   then patches the API key on subsequent starts
 - DB host is `192.168.30.16` (the `db` VM on the media VLAN)
 - NFS media library mounted at `/data` via `nfs-media` PVC; download paths live under `/data`
-- Memory: 512 Mi request / 1 Gi limit
+- Memory: 320 Mi request / 768 Mi limit
 
 ## Common Operations
 

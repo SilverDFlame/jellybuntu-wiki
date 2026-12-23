@@ -13,10 +13,11 @@
 
 - NVIDIA GPU time-slice: requests and limits both set to `nvidia.com/gpu: "1"` — pod is
   scheduled only on `k8s-gpu` via node selector and GPU toleration
-- Memory: 2 Gi request / 6 Gi limit to accommodate heavy transcoding sessions
+- Memory: 5 Gi request / 10 Gi limit to accommodate heavy transcoding sessions
 - NFS media library mounted read-write at `/data` via `nfs-media-gpu` PVC
 - Transcode cache uses a host path (`/mnt/transcode-cache/jellyfin`) mounted at
-  `/config/data/transcodes` — bypasses NFS for low-latency temp writes
+  `/config/data/transcodes`: a plain directory on the k8s-gpu VM's own disk, not NFS or a RAM disk
+  (see [Transcode Cache](../infrastructure/storage.md#transcode-cache))
 - Config volume is a 5 Gi NFS-backed PVC at `/config`
 
 ## Common Operations

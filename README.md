@@ -38,12 +38,12 @@ docs/
 │   ├── secrets.md          # SOPS + age workflow
 │   ├── backups.md          # Snapshot + restore procedures
 │   └── updates.md          # OS, k3s, Flux, app upgrades
-└── services/               # One page per workload (26 pages)
+└── services/               # One page per workload (25 pages)
     ├── jellyfin.md, tdarr.md, navidrome.md
     ├── sonarr.md, radarr.md, lidarr.md, prowlarr.md, bazarr.md
     ├── deluge.md, autobrr.md, byparr.md, recyclarr.md
     ├── jellyhunt.md, unrar-cronjob.md, seedbox-orchestrator.md
-    ├── jellyseerr.md, matrix.md, home-assistant.md, satisfactory.md
+    ├── jellyseerr.md, home-assistant.md, satisfactory.md
     ├── adguard.md, postgresql.md, nexus.md, ollama.md
     ├── monitoring.md, lancache.md, woodpecker.md
     └── ...

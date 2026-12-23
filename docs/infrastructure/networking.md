@@ -53,10 +53,6 @@ The VM Traefik rewrite list is currently empty — all services have migrated to
 
 | Domain | Target | Worker |
 |--------|--------|--------|
-| chat.elysium.industries | 192.168.30.200 | k8s-ops |
-| synapse-admin.elysium.industries | 192.168.30.200 | k8s-ops |
-| lk-jwt.elysium.industries | 192.168.30.200 | k8s-ops |
-| livekit.elysium.industries | 192.168.30.200 | k8s-ops |
 | sonarr.elysium.industries | 192.168.30.200 | k8s-media |
 | radarr.elysium.industries | 192.168.30.200 | k8s-media |
 | prowlarr.elysium.industries | 192.168.30.200 | k8s-media |

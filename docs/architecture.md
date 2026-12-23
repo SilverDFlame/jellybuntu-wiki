@@ -29,7 +29,7 @@ graph TD
     K3S --> GPU["k8s-gpu (411)\n192.168.30.41\nJellyfin + Tdarr"]
     K3S --> MED["k8s-media (412)\n192.168.30.42\narr stack + download clients"]
     K3S --> NET["k8s-net (413)\n192.168.30.43\nCilium LB-IPAM + Traefik ingress"]
-    K3S --> OPS["k8s-ops (414)\n192.168.30.44\nSynapse + monitoring + CI"]
+    K3S --> OPS["k8s-ops (414)\n192.168.30.44\nGeneral pool + MariaDB"]
 ```
 
 ## k3s Cluster Topology
@@ -40,7 +40,7 @@ graph TD
 | k8s-gpu | 411 | 192.168.30.41 | Worker — GPU | Jellyfin, Tdarr (GTX 1080 passthrough), Ollama |
 | k8s-media | 412 | 192.168.30.42 | Worker — media | Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Jellyseerr, Navidrome, Deluge, autobrr, Byparr, Recyclarr, jellyhunt |
 | k8s-net | 413 | 192.168.30.43 | Worker — network | Cilium L2 announcer, Traefik ingress controller |
-| k8s-ops | 414 | 192.168.30.44 | Worker — ops | Synapse, Coturn, LiveKit, PostgreSQL, Woodpecker CI |
+| k8s-ops | 414 | 192.168.30.44 | Worker — ops | General pool shared with k8s-media (Keep and others); game panel MariaDB is pinned here |
 
 Cilium LB-IPAM pool `jellybuntu-pool`: `192.168.30.200/29`, advertised via
 `CiliumL2AnnouncementPolicy` pinned to nodes labelled `jellybuntu.io/role=net`.
@@ -82,7 +82,7 @@ graph LR
     NAS["NAS (VMID 300)\nBtrfs RAID1\n192.168.30.15"] --> NFS["NFS Export\n192.168.30.15:/mnt/storage/data"]
     NFS --> VMS["Dedicated VMs\n(Jellyfin, monitoring, etc.)"]
     NFS --> PVC["k8s PVCs\nnfs-client StorageClass"]
-    PVC --> SVC["k3s Workloads\n(Jellyfin, arr stack, Synapse)"]
+    PVC --> SVC["k3s Workloads\n(Jellyfin, arr stack, Ollama)"]
 ```
 
 NFS subdir provisioner dynamically creates per-PVC subdirectories. All media and config data

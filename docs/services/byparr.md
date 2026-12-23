@@ -17,7 +17,7 @@ resolve.
 - Image `ghcr.io/thephaseless/byparr`, semver major-pinned to v2 (Flux ImagePolicy).
 - Runs non-root, `allowPrivilegeEscalation: false`, all capabilities dropped.
 - Config PVC: 1 Gi `nfs-client` at `/config`.
-- Memory 768 Mi request / 1536 Mi limit (headless browser is memory-hungry).
+- Memory 256 Mi request / 1 Gi limit (headless browser is memory-hungry).
 
 ## Common Operations
 

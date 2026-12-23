@@ -13,7 +13,7 @@
 
 - A custom init script (`custom-cont-init.d/postgres-config.sh`) configures the PostgreSQL
   connection at container start — credentials come from `media-secrets`
-- Memory: 256 Mi request / 512 Mi limit
+- Memory: 256 Mi request / 320 Mi limit
 - Config PVC is 1 Gi (indexer data is small)
 
 ## Common Operations

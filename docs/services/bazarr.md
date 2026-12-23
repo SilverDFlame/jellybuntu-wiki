@@ -15,7 +15,7 @@
   credential source is `media-secrets`
 - NFS media library mounted at `/data` via `nfs-media` PVC (same mount as Sonarr/Radarr so
   Bazarr can write subtitle files alongside media)
-- Memory: 256 Mi request / 512 Mi limit
+- Memory: 512 Mi request / 2 Gi limit
 
 ## Common Operations
 

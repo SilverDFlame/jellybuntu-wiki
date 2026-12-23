@@ -14,9 +14,10 @@
 - Runs as a single container (`ghcr.io/haveagitgat/tdarr`) with `internalNode: "true"` — avoids
   the startup race condition that occurs when server and node are separate containers
 - NVIDIA GPU time-slice: requests and limits both `nvidia.com/gpu: "1"`, scheduled on `k8s-gpu`
-- Memory: 4 Gi request / 8 Gi limit for GPU transcoding workloads
+- Memory: 2 Gi request / 6 Gi limit for GPU transcoding workloads
 - NFS media library mounted at `/data` via `nfs-media-gpu` PVC (shared with Jellyfin)
-- Transcode temp files use host path `/mnt/transcode-cache/tdarr` at `/temp`
+- Transcode temp files use host path `/mnt/transcode-cache/tdarr` at `/temp`: a plain directory on the
+  k8s-gpu VM's own disk, not NFS or a RAM disk (see [Transcode Cache](../infrastructure/storage.md#transcode-cache))
 
 ## Common Operations
 

@@ -110,3 +110,14 @@ avoiding NFS overhead during active transcoding:
 
 - Jellyfin: `/mnt/transcode-cache/jellyfin` -> container `/config/data/transcodes`
 - Tdarr: `/mnt/transcode-cache/tdarr` -> container `/temp`
+
+`/mnt/transcode-cache` is a plain directory on the VM's own 60 GB disk, not a RAM disk or a share from the
+Proxmox host. Transcode files count against that disk's free space.
+
+The Proxmox host used to reserve an 8 GB RAM disk at the same path and offer it to k8s-gpu over virtiofs. The
+guest never mounted it, so it was retired in December 2026 (jellybuntu PR #547). The `proxmox_host` role now
+defaults `proxmox_ramdisk_enabled` and `proxmox_virtiofs_enabled` to `false`, which also removes an existing
+RAM disk and share.
+
+Source:
+[`roles/proxmox_host/`](https://github.com/SilverDFlame/jellybuntu/tree/main/roles/proxmox_host)

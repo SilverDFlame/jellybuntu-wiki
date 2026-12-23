@@ -109,7 +109,6 @@ nav:
       - unrar-cronjob: services/unrar-cronjob.md
       - Seedbox Orchestrator: services/seedbox-orchestrator.md
       - Ollama: services/ollama.md
-      - Matrix: services/matrix.md
       - PostgreSQL: services/postgresql.md
       - AdGuard Home: services/adguard.md
       - Monitoring: services/monitoring.md

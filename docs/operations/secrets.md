@@ -79,13 +79,6 @@ All secrets are prefixed `vault_` and referenced in playbooks as `{{ vault_<name
 | `vault_seedbox_deluge_rpc_password` | Seedbox Deluge RPC password |
 | `vault_k3s_deluge_daemon_password` | In-cluster Deluge daemon password |
 | `vault_seedbox_orch_postgres_password` | Seedbox-orchestrator Postgres password |
-| `vault_matrix_synapse_shared_secret` | Matrix Synapse registration secret |
-| `vault_matrix_registration_shared_secret` | Matrix registration shared secret |
-| `vault_matrix_postgres_password` | Matrix PostgreSQL password |
-| `vault_matrix_livekit_api_key` | Matrix LiveKit API key |
-| `vault_matrix_livekit_api_secret` | Matrix LiveKit API secret |
-| `vault_matrix_coturn_auth_secret` | Matrix TURN server auth secret |
-| `vault_matrix_form_secret` | Matrix form secret |
 | `vault_media_postgres_password` | Media services PostgreSQL password |
 | `vault_cloudflare_dns_api_token` | Cloudflare API token for DNS-01 challenges |
 | `vault_flux_github_token` | GitHub token for Flux CD bootstrap |

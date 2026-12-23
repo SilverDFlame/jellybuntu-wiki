@@ -12,7 +12,7 @@
 ## Key Config
 
 - Config stored in a 1 Gi PVC at `/app/config` — includes DB, session data, and settings
-- Memory: 256 Mi request / 512 Mi limit
+- Memory: 384 Mi request / 512 Mi limit
 - No PostgreSQL backend; Jellyseerr uses its own SQLite database inside the config PVC
 
 ## Common Operations
