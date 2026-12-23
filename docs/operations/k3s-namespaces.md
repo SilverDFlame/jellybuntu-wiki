@@ -37,6 +37,23 @@ Complete service inventory for the k3s cluster, organized by namespace.
 | tdarr | 8265 / 8266 | tdarr.elysium.industries | IP restricted |
 | ollama | 11434 | ollama.elysium.industries | IP restricted |
 
+## ops Namespace (general pool)
+
+| Service | Port | URL | Access |
+|---|---|---|---|
+| keep-frontend | 3000 | keep.elysium.industries | IP restricted |
+| keep-backend | 8080 | keep.elysium.industries/v2 | IP restricted; also NodePort 30808 |
+| keep-websocket | 6001 | keep.elysium.industries/websocket | IP restricted |
+
+## games Namespace (general pool)
+
+| Service | Port | URL | Access |
+|---|---|---|---|
+| panel | 80 | panel.elysium.industries | IP restricted |
+| mariadb | 3306 | — | No ingress; pinned to k8s-ops |
+| mariadb-verify | 3306 | — | No ingress; restore drill only |
+| valkey | 6379 | — | No ingress |
+
 ## In-Cluster DNS
 
 Services resolve within the cluster at:

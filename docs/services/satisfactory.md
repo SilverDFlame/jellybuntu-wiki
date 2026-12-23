@@ -13,7 +13,7 @@
 
 - Runs as a native systemd service (not a container) — installed via SteamCMD
 - **Proxmox-level CPU pinning**: host cores 4–7 pinned to this VM (EPYC 7313P)
-  - Cores 0–3 reserved for future Minecraft server
+  - Cores 0–3 are pinned to the [Minecraft](minecraft.md) VM
 - **Guest-level CPU affinity**: all 4 visible vCPUs (0–3) assigned to the game process
 - Nice priority `-10` (high) and `nofile` limit 65536 for the service unit
 - VM resources: 4 vCPUs, 8 GB RAM, 60 GB disk; `cpu_units = 2048` (high scheduler priority)

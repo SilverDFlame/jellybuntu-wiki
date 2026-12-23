@@ -114,6 +114,11 @@ nav:
       - Monitoring: services/monitoring.md
       - Home Assistant: services/home-assistant.md
       - Satisfactory: services/satisfactory.md
+      - Minecraft: services/minecraft.md
+      - Game Panel: services/game-panel.md
+      - Keep: services/keep.md
+      - Forgejo: services/forgejo.md
+      - OpenBao: services/openbao.md
       - LanCache: services/lancache.md
       - Nexus Registry: services/nexus.md
       - Woodpecker CI: services/woodpecker.md

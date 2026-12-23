@@ -19,11 +19,16 @@
 | autobrr | [autobrr.elysium.industries](https://autobrr.elysium.industries) | k3s `media` namespace |
 | Byparr | [byparr.elysium.industries](https://byparr.elysium.industries) | k3s `media` namespace |
 | Ollama | [ollama.elysium.industries](https://ollama.elysium.industries) | k3s `gpu` namespace |
+| Game Panel | [panel.elysium.industries](https://panel.elysium.industries) | k3s `games` namespace |
+| Keep | [keep.elysium.industries](https://keep.elysium.industries) | k3s `ops` namespace |
 | Seedbox Orchestrator | Tailscale only | nas VM (usenet/torrent transport) |
 | Home Assistant | Tailscale only | home-assistant VM (VMID 100, 192.168.20.10) |
 | Satisfactory | Direct UDP | satisfactory-server VM (VMID 200, 192.168.40.11) |
+| Minecraft | Direct TCP | minecraft-server VM (VMID 101, 192.168.40.19) |
 | NAS | Tailscale only | nas VM (VMID 300, 192.168.30.15) |
 | Monitoring (Grafana) | Tailscale only | monitoring VM (VMID 500, 192.168.10.16) |
+| Forgejo | Tailscale only | forgejo VM (VMID 610, 192.168.10.20) |
+| OpenBao | Tailscale and LAN | openbao VM (VMID 510, 192.168.10.18) |
 | Woodpecker CI | Tailscale only | woodpecker-ci VM (VMID 600, 192.168.10.17) |
 | Lancache | LAN only | lancache VM (VMID 700, 192.168.40.18) |
 | UniFi Controller | Tailscale only | unifi-controller VM (VMID 800, 192.168.10.19) |
